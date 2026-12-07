@@ -26,7 +26,7 @@ ARG PIP_INDEX_URL=""
 ARG GOPROXY=""
 ARG APT_MIRROR=""
 
-FROM node:26.13.0-trixie-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072 AS admin-builder
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS admin-builder
 ARG NPM_REGISTRY
 WORKDIR /build/admin-ui
 COPY apps/admin-ui/package.json apps/admin-ui/package-lock.json ./
@@ -38,7 +38,7 @@ ENV VITE_BUILD_COMMIT=$VCS_REF \
     VITE_BUILD_DATE=$BUILD_DATE
 RUN npm run build
 
-FROM node:26.13.0-trixie-slim@sha256:5adad64f9a1fca2d51972caa65983634c8a774eb300d72b20f7f2a0f60368072 AS verdaccio-builder
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS verdaccio-builder
 ARG NPM_REGISTRY
 WORKDIR /opt/verdaccio
 COPY deploy/verdaccio/package.json deploy/verdaccio/package-lock.json ./
